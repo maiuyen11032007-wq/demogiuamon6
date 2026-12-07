@@ -1,0 +1,783 @@
+{
+  "kpis": {
+    "total_revenue": {
+      "name": "Tổng doanh thu ghi nhận",
+      "value": 489445310800.0,
+      "formula": "SUM(r), với r = round_half_up(qty * price * (1 - discount_rate)) trên COMPLETED",
+      "unit": "VNĐ",
+      "grain": "Toàn bộ giao dịch sạch (COMPLETED ghi nhận r, CANCELLED/RETURNED = 0)",
+      "numerator": 489445310800.0,
+      "denominator": null,
+      "zero_denom_handling": "Không có mẫu số (luôn >= 0)",
+      "business_meaning": "Đo lường tổng quy mô doanh thu thực ghi nhận sau chiết khấu của doanh nghiệp."
+    },
+    "total_gross_profit": {
+      "name": "Tổng lợi nhuận gộp",
+      "value": 74006516800.0,
+      "formula": "SUM(g) = SUM(r - c), với c = qty * unit_cost trên COMPLETED",
+      "unit": "VNĐ",
+      "grain": "Toàn bộ giao dịch sạch",
+      "numerator": 74006516800.0,
+      "denominator": null,
+      "zero_denom_handling": "Không có mẫu số",
+      "business_meaning": "Phản ánh phần giá trị thặng dư trực tiếp tạo ra từ bán hàng trước chi phí cố định."
+    },
+    "gross_margin": {
+      "name": "Biên lợi nhuận gộp",
+      "value": 0.1512048745119983,
+      "formula": "SUM(g) / SUM(r)",
+      "unit": "Tỷ lệ (%)",
+      "grain": "Tổng hợp toàn danh mục (tỷ lệ của tổng, không lấy trung bình biên giao dịch)",
+      "numerator": 74006516800.0,
+      "denominator": 489445310800.0,
+      "zero_denom_handling": "Trả về NA khi SUM(r) = 0, không gây lỗi chia 0",
+      "business_meaning": "Đánh giá hiệu quả sinh lời trên mỗi đồng doanh thu và mức độ bào mòn do chiết khấu/giá vốn."
+    },
+    "avg_completed_tx_value": {
+      "name": "Giá trị giao dịch hoàn tất bình quân (AOV)",
+      "value": 12314638.591017738,
+      "formula": "SUM(r) / COUNT(COMPLETED)",
+      "unit": "VNĐ / giao dịch hoàn tất",
+      "grain": "Giao dịch COMPLETED",
+      "numerator": 489445310800.0,
+      "denominator": 39745,
+      "zero_denom_handling": "Trả về NA khi COUNT(COMPLETED) = 0, không gây lỗi chia 0",
+      "business_meaning": "Theo dõi giá trị trung bình mỗi đơn hàng thành công, phản ánh hành vi mua sắm và cơ cấu giỏ hàng."
+    },
+    "target_achievement_rate": {
+      "name": "Tỷ lệ hoàn thành chỉ tiêu",
+      "value": 0.9731735065014417,
+      "formula": "SUM(r) / SUM(revenue_target) tại cấp tháng–đơn vị",
+      "unit": "Tỷ lệ (%)",
+      "grain": "Tháng (YYYY-MM) × Cửa hàng (store_id) sau khi ghép targets.csv",
+      "numerator": 489445310800.0,
+      "denominator": 502937356525.0,
+      "zero_denom_handling": "Trả về NA khi SUM(revenue_target) = 0 hoặc tháng chưa có chỉ tiêu (VD: 01/2026)",
+      "business_meaning": "Đo mức độ đạt kế hoạch doanh thu được giao theo từng cửa hàng và từng tháng."
+    },
+    "warranty_contact_rate": {
+      "name": "Tỷ lệ giao dịch có liên hệ bảo hành (KPI riêng)",
+      "value": 0.7506604604352749,
+      "formula": "COUNT(COMPLETED có >= 1 sự kiện SUPPORT) / COUNT(COMPLETED)",
+      "unit": "Tỷ lệ (%)",
+      "grain": "Giao dịch COMPLETED",
+      "numerator": 29835,
+      "denominator": 39745,
+      "zero_denom_handling": "Trả về NA khi COUNT(COMPLETED) = 0, không gây lỗi chia 0",
+      "business_meaning": "Theo dõi tần suất phát sinh tương tác hỗ trợ/bảo hành sau bán hàng trên các đơn hoàn tất."
+    }
+  },
+  "common_store_count": 30,
+  "q3_vs_q4": {
+    "tx_total": {
+      "q3": 11550,
+      "q4": 11161,
+      "abs_change": -389,
+      "pct_change": -0.03367965367965368
+    },
+    "tx_completed": {
+      "q3": 10262,
+      "q4": 9585,
+      "abs_change": -677,
+      "pct_change": -0.0659715455076983
+    },
+    "revenue": {
+      "q3": 131236421475.0,
+      "q4": 106916631825.0,
+      "abs_change": -24319789650.0,
+      "pct_change": -0.18531280704444397
+    },
+    "gross_profit": {
+      "q3": 21112979475.0,
+      "q4": 11856480825.0,
+      "abs_change": -9256498650.0,
+      "pct_change": -0.4384269241089669
+    },
+    "gross_margin": {
+      "q3": 0.16087743964446588,
+      "q4": 0.11089463465709022,
+      "abs_change": -0.04998280498737566,
+      "pct_change": -0.31068871494869693
+    },
+    "aov": {
+      "q3": 12788581.316994738,
+      "q4": 11154578.176838811,
+      "abs_change": -1634003.1401559263,
+      "pct_change": -0.12777047740115635
+    },
+    "target_achievement": {
+      "q3": 0.9722497576798944,
+      "q4": 0.975351528828672,
+      "abs_change": 0.0031017711487776323,
+      "pct_change": 0.0031903028252529184
+    },
+    "warranty_contact_rate": {
+      "q3": 0.7513155330344962,
+      "q4": 0.7570161711006781,
+      "abs_change": 0.005700638066181929,
+      "pct_change": 0.007587541872264457
+    }
+  },
+  "decompositions": {
+    "category": {
+      "dimension": "category",
+      "sum_group_gp_delta": -9256498650.0,
+      "total_gp_delta": -9256498650.0,
+      "reconciled": true,
+      "groups": [
+        {
+          "category": "PHONE",
+          "q3_rev": 35499543675,
+          "q3_gp": 5654520675,
+          "q4_rev": 18981865950,
+          "q4_gp": 2113359950,
+          "gp_delta": -3541160725,
+          "rev_delta": -16517677725,
+          "q3_gm": 0.15928432001175577,
+          "q4_gm": 0.11133573251264058,
+          "share_of_gp_delta": 0.3825594167833644
+        },
+        {
+          "category": "HOME_DEVICE",
+          "q3_rev": 31444817000,
+          "q3_gp": 5172467000,
+          "q4_rev": 29284310525,
+          "q4_gp": 3207362525,
+          "gp_delta": -1965104475,
+          "rev_delta": -2160506475,
+          "q3_gm": 0.1644934680332215,
+          "q4_gm": 0.10952494586689608,
+          "share_of_gp_delta": 0.21229457803680443
+        },
+        {
+          "category": "ACCESSORY",
+          "q3_rev": 31655695900,
+          "q3_gp": 5059333900,
+          "q4_rev": 29048840800,
+          "q4_gp": 3169161800,
+          "gp_delta": -1890172100,
+          "rev_delta": -2606855100,
+          "q3_gm": 0.15982380914898794,
+          "q4_gm": 0.10909770279026074,
+          "share_of_gp_delta": 0.20419946801375052
+        },
+        {
+          "category": "LAPTOP",
+          "q3_rev": 32636364900,
+          "q3_gp": 5226657900,
+          "q4_rev": 29601614550,
+          "q4_gp": 3366596550,
+          "gp_delta": -1860061350,
+          "rev_delta": -3034750350,
+          "q3_gm": 0.16014828599982958,
+          "q4_gm": 0.11373016645134311,
+          "share_of_gp_delta": 0.2009465371660806
+        }
+      ]
+    },
+    "region": {
+      "dimension": "region",
+      "sum_group_gp_delta": -9256498650.0,
+      "total_gp_delta": -9256498650.0,
+      "reconciled": true,
+      "groups": [
+        {
+          "region": "NAM",
+          "q3_rev": 42926481675,
+          "q3_gp": 6980103675,
+          "q4_rev": 35197746825,
+          "q4_gp": 2924514825,
+          "gp_delta": -4055588850,
+          "rev_delta": -7728734850,
+          "q3_gm": 0.16260600456023747,
+          "q4_gm": 0.08308812605364832,
+          "share_of_gp_delta": 0.43813422367862603
+        },
+        {
+          "region": "BAC",
+          "q3_rev": 43305737525,
+          "q3_gp": 7012571525,
+          "q4_rev": 35370327325,
+          "q4_gp": 4396917325,
+          "gp_delta": -2615654200,
+          "rev_delta": -7935410200,
+          "q3_gm": 0.16193169602415172,
+          "q4_gm": 0.12431090288192576,
+          "share_of_gp_delta": 0.28257490212025255
+        },
+        {
+          "region": "TRUNG",
+          "q3_rev": 45004202275,
+          "q3_gp": 7120304275,
+          "q4_rev": 36348557675,
+          "q4_gp": 4535048675,
+          "gp_delta": -2585255600,
+          "rev_delta": -8655644600,
+          "q3_gm": 0.15821420923075344,
+          "q4_gm": 0.1247655743468231,
+          "share_of_gp_delta": 0.2792908742011214
+        }
+      ]
+    },
+    "channel": {
+      "dimension": "channel",
+      "sum_group_gp_delta": -9256498650.0,
+      "total_gp_delta": -9256498650.0,
+      "reconciled": true,
+      "groups": [
+        {
+          "channel": "MARKETPLACE",
+          "q3_rev": 43280902250,
+          "q3_gp": 6946552250,
+          "q4_rev": 28282240000,
+          "q4_gp": -76384000,
+          "gp_delta": -7022936250,
+          "rev_delta": -14998662250,
+          "q3_gm": 0.1604992476791539,
+          "q4_gm": -0.002700776176144464,
+          "share_of_gp_delta": 0.758703319208068
+        },
+        {
+          "channel": "STORE",
+          "q3_rev": 43562321175,
+          "q3_gp": 6972326175,
+          "q4_rev": 38275381025,
+          "q4_gp": 5775156025,
+          "gp_delta": -1197170150,
+          "rev_delta": -5286940150,
+          "q3_gm": 0.16005405559062247,
+          "q4_gm": 0.15088435099386446,
+          "share_of_gp_delta": 0.1293329362717511
+        },
+        {
+          "channel": "WEB",
+          "q3_rev": 44393198050,
+          "q3_gp": 7194101050,
+          "q4_rev": 40359010800,
+          "q4_gp": 6157708800,
+          "gp_delta": -1036392250,
+          "rev_delta": -4034187250,
+          "q3_gm": 0.1620541291460303,
+          "q4_gm": 0.15257333314026617,
+          "share_of_gp_delta": 0.11196374452018097
+        }
+      ]
+    },
+    "segment": {
+      "dimension": "segment",
+      "sum_group_gp_delta": -9256498650.0,
+      "total_gp_delta": -9256498650.0,
+      "reconciled": true,
+      "groups": [
+        {
+          "segment": "PRIORITY",
+          "q3_rev": 44599673100,
+          "q3_gp": 7204406100,
+          "q4_rev": 35160416800,
+          "q4_gp": 3990253800,
+          "gp_delta": -3214152300,
+          "rev_delta": -9439256300,
+          "q3_gm": 0.1615349530443083,
+          "q4_gm": 0.11348710177974909,
+          "share_of_gp_delta": 0.34723197415471996
+        },
+        {
+          "segment": "REGULAR",
+          "q3_rev": 43834223775,
+          "q3_gp": 7059563775,
+          "q4_rev": 35509846050,
+          "q4_gp": 4013692050,
+          "gp_delta": -3045871725,
+          "rev_delta": -8324377725,
+          "q3_gm": 0.1610514152420394,
+          "q4_gm": 0.1130303985083033,
+          "share_of_gp_delta": 0.3290522518468687
+        },
+        {
+          "segment": "NEW",
+          "q3_rev": 42802524600,
+          "q3_gp": 6849009600,
+          "q4_rev": 36246368975,
+          "q4_gp": 3852534975,
+          "gp_delta": -2996474625,
+          "rev_delta": -6556155625,
+          "q3_gm": 0.16001415019337434,
+          "q4_gm": 0.10628747330959376,
+          "share_of_gp_delta": 0.3237157739984114
+        }
+      ]
+    },
+    "store_id": {
+      "dimension": "store_id",
+      "sum_group_gp_delta": -9256498650.0,
+      "total_gp_delta": -9256498650.0,
+      "reconciled": true,
+      "groups": [
+        {
+          "store_id": "U023",
+          "q3_rev": 4350838475,
+          "q3_gp": 735460475,
+          "q4_rev": 2880031600,
+          "q4_gp": 193916600,
+          "gp_delta": -541543875,
+          "rev_delta": -1470806875,
+          "q3_gm": 0.1690387908505383,
+          "q4_gm": 0.06733141400254081,
+          "share_of_gp_delta": 0.05850418127592986
+        },
+        {
+          "store_id": "U020",
+          "q3_rev": 5130169450,
+          "q3_gp": 881002450,
+          "q4_rev": 4063783850,
+          "q4_gp": 375382850,
+          "gp_delta": -505619600,
+          "rev_delta": -1066385600,
+          "q3_gm": 0.17172969793424658,
+          "q4_gm": 0.09237274024798342,
+          "share_of_gp_delta": 0.05462320247840149
+        },
+        {
+          "store_id": "U025",
+          "q3_rev": 5417776950,
+          "q3_gp": 905632950,
+          "q4_rev": 3537492050,
+          "q4_gp": 412773050,
+          "gp_delta": -492859900,
+          "rev_delta": -1880284900,
+          "q3_gm": 0.16715951179939217,
+          "q4_gm": 0.11668522336325816,
+          "share_of_gp_delta": 0.053244743896764896
+        },
+        {
+          "store_id": "U017",
+          "q3_rev": 4038225150,
+          "q3_gp": 668781150,
+          "q4_rev": 3569450700,
+          "q4_gp": 204211700,
+          "gp_delta": -464569450,
+          "rev_delta": -468774450,
+          "q3_gm": 0.16561264544647789,
+          "q4_gm": 0.057210959658302606,
+          "share_of_gp_delta": 0.050188464079773835
+        },
+        {
+          "store_id": "U002",
+          "q3_rev": 4887436175,
+          "q3_gp": 740410175,
+          "q4_rev": 3340201250,
+          "q4_gp": 287423250,
+          "gp_delta": -452986925,
+          "rev_delta": -1547234925,
+          "q3_gm": 0.15149255120451777,
+          "q4_gm": 0.08604968038976693,
+          "share_of_gp_delta": 0.04893717831417822
+        },
+        {
+          "store_id": "U029",
+          "q3_rev": 4588516500,
+          "q3_gp": 715894500,
+          "q4_rev": 3374067100,
+          "q4_gp": 278075100,
+          "gp_delta": -437819400,
+          "rev_delta": -1214449400,
+          "q3_gm": 0.15601872631383149,
+          "q4_gm": 0.08241540306059711,
+          "share_of_gp_delta": 0.04729859707806472
+        },
+        {
+          "store_id": "U008",
+          "q3_rev": 4293920300,
+          "q3_gp": 712238300,
+          "q4_rev": 3462052450,
+          "q4_gp": 290292450,
+          "gp_delta": -421945850,
+          "rev_delta": -831867850,
+          "q3_gm": 0.16587133673626872,
+          "q4_gm": 0.08384981284728947,
+          "share_of_gp_delta": 0.045583742401345245
+        },
+        {
+          "store_id": "U021",
+          "q3_rev": 4722862250,
+          "q3_gp": 768145250,
+          "q4_rev": 3392916450,
+          "q4_gp": 385080450,
+          "gp_delta": -383064800,
+          "rev_delta": -1329945800,
+          "q3_gm": 0.16264400893758865,
+          "q4_gm": 0.11349541188967385,
+          "share_of_gp_delta": 0.04138333666801756
+        },
+        {
+          "store_id": "U022",
+          "q3_rev": 4805761375,
+          "q3_gp": 744964375,
+          "q4_rev": 3212571450,
+          "q4_gp": 370719450,
+          "gp_delta": -374244925,
+          "rev_delta": -1593189925,
+          "q3_gm": 0.15501484923395722,
+          "q4_gm": 0.1153964840221686,
+          "share_of_gp_delta": 0.04043050608558129
+        },
+        {
+          "store_id": "U014",
+          "q3_rev": 4002584000,
+          "q3_gp": 633920000,
+          "q4_rev": 3312905300,
+          "q4_gp": 264268300,
+          "gp_delta": -369651700,
+          "rev_delta": -689678700,
+          "q3_gm": 0.15837768801354324,
+          "q4_gm": 0.07976934927780761,
+          "share_of_gp_delta": 0.03993428984079202
+        },
+        {
+          "store_id": "U006",
+          "q3_rev": 4689245750,
+          "q3_gp": 776336750,
+          "q4_rev": 3381586700,
+          "q4_gp": 419497700,
+          "gp_delta": -356839050,
+          "rev_delta": -1307659050,
+          "q3_gm": 0.16555684888129396,
+          "q4_gm": 0.12405351014658296,
+          "share_of_gp_delta": 0.03855011095367037
+        },
+        {
+          "store_id": "U024",
+          "q3_rev": 4688939250,
+          "q3_gp": 754892250,
+          "q4_rev": 3306812650,
+          "q4_gp": 413519650,
+          "gp_delta": -341372600,
+          "rev_delta": -1382126600,
+          "q3_gm": 0.160994248325994,
+          "q4_gm": 0.12505082499911205,
+          "share_of_gp_delta": 0.03687923618937707
+        },
+        {
+          "store_id": "U003",
+          "q3_rev": 4689721650,
+          "q3_gp": 736174650,
+          "q4_rev": 3281476950,
+          "q4_gp": 396256950,
+          "gp_delta": -339917700,
+          "rev_delta": -1408244700,
+          "q3_gm": 0.15697619281946082,
+          "q4_gm": 0.1207556707049245,
+          "share_of_gp_delta": 0.03672206012799451
+        },
+        {
+          "store_id": "U016",
+          "q3_rev": 4563315625,
+          "q3_gp": 732930625,
+          "q4_rev": 3262263000,
+          "q4_gp": 411324000,
+          "gp_delta": -321606625,
+          "rev_delta": -1301052625,
+          "q3_gm": 0.1606136163329706,
+          "q4_gm": 0.12608548115219403,
+          "share_of_gp_delta": 0.03474387424018044
+        },
+        {
+          "store_id": "U015",
+          "q3_rev": 4172232325,
+          "q3_gp": 674751325,
+          "q4_rev": 3074167575,
+          "q4_gp": 362341575,
+          "gp_delta": -312409750,
+          "rev_delta": -1098064750,
+          "q3_gm": 0.16172429348118816,
+          "q4_gm": 0.11786656587840694,
+          "share_of_gp_delta": 0.03375031551481942
+        },
+        {
+          "store_id": "U005",
+          "q3_rev": 3953887800,
+          "q3_gp": 633778800,
+          "q4_rev": 3679697400,
+          "q4_gp": 324913400,
+          "gp_delta": -308865400,
+          "rev_delta": -274190400,
+          "q3_gm": 0.16029256065384556,
+          "q4_gm": 0.08829894545132977,
+          "share_of_gp_delta": 0.03336741155361158
+        },
+        {
+          "store_id": "U018",
+          "q3_rev": 4499524125,
+          "q3_gp": 713911125,
+          "q4_rev": 3521632575,
+          "q4_gp": 428464575,
+          "gp_delta": -285446550,
+          "rev_delta": -977891550,
+          "q3_gm": 0.1586636953524502,
+          "q4_gm": 0.12166646175460255,
+          "share_of_gp_delta": 0.030837421447687457
+        },
+        {
+          "store_id": "U011",
+          "q3_rev": 4407361325,
+          "q3_gp": 733288325,
+          "q4_rev": 4210129350,
+          "q4_gp": 449609350,
+          "gp_delta": -283678975,
+          "rev_delta": -197231975,
+          "q3_gm": 0.16637808224175948,
+          "q4_gm": 0.10679228893525564,
+          "share_of_gp_delta": 0.030646466415246546
+        },
+        {
+          "store_id": "U010",
+          "q3_rev": 4359710325,
+          "q3_gp": 713210325,
+          "q4_rev": 3519638350,
+          "q4_gp": 430526350,
+          "gp_delta": -282683975,
+          "rev_delta": -840071975,
+          "q3_gm": 0.16359121864363776,
+          "q4_gm": 0.12232118961881411,
+          "share_of_gp_delta": 0.030538974366943812
+        },
+        {
+          "store_id": "U026",
+          "q3_rev": 3273542500,
+          "q3_gp": 525329500,
+          "q4_rev": 3305427825,
+          "q4_gp": 256421825,
+          "gp_delta": -268907675,
+          "rev_delta": 31885325,
+          "q3_gm": 0.16047737275443957,
+          "q4_gm": 0.07757598670302232,
+          "share_of_gp_delta": 0.02905069024128254
+        },
+        {
+          "store_id": "U030",
+          "q3_rev": 4240534625,
+          "q3_gp": 685177625,
+          "q4_rev": 3443178800,
+          "q4_gp": 421887800,
+          "gp_delta": -263289825,
+          "rev_delta": -797355825,
+          "q3_gm": 0.16157812294717439,
+          "q4_gm": 0.12252857737158465,
+          "share_of_gp_delta": 0.02844378149398855
+        },
+        {
+          "store_id": "U004",
+          "q3_rev": 4948980350,
+          "q3_gp": 760965350,
+          "q4_rev": 3987210550,
+          "q4_gp": 498387550,
+          "gp_delta": -262577800,
+          "rev_delta": -961769800,
+          "q3_gm": 0.15376204716593794,
+          "q4_gm": 0.12499654677127597,
+          "share_of_gp_delta": 0.028366859860126485
+        },
+        {
+          "store_id": "U007",
+          "q3_rev": 4500757800,
+          "q3_gp": 694084800,
+          "q4_rev": 4098252400,
+          "q4_gp": 462516400,
+          "gp_delta": -231568400,
+          "rev_delta": -402505400,
+          "q3_gm": 0.15421509684435808,
+          "q4_gm": 0.11285698264948249,
+          "share_of_gp_delta": 0.02501684586752465
+        },
+        {
+          "store_id": "U013",
+          "q3_rev": 4449329375,
+          "q3_gp": 673856375,
+          "q4_rev": 3457221125,
+          "q4_gp": 465102125,
+          "gp_delta": -208754250,
+          "rev_delta": -992108250,
+          "q3_gm": 0.15145122291603777,
+          "q4_gm": 0.13453062681953848,
+          "share_of_gp_delta": 0.02255218283859416
+        },
+        {
+          "store_id": "U019",
+          "q3_rev": 4045231400,
+          "q3_gp": 637801400,
+          "q4_rev": 3425940050,
+          "q4_gp": 453828050,
+          "gp_delta": -183973350,
+          "rev_delta": -619291350,
+          "q3_gm": 0.1576674699004858,
+          "q4_gm": 0.13246818198117624,
+          "share_of_gp_delta": 0.019875047461925574
+        },
+        {
+          "store_id": "U001",
+          "q3_rev": 4170949800,
+          "q3_gp": 670153800,
+          "q4_rev": 3651574550,
+          "q4_gp": 502285550,
+          "gp_delta": -167868250,
+          "rev_delta": -519375250,
+          "q3_gm": 0.16067174915411353,
+          "q4_gm": 0.13755314128805066,
+          "share_of_gp_delta": 0.01813517792713123
+        },
+        {
+          "store_id": "U027",
+          "q3_rev": 3944460475,
+          "q3_gp": 658398475,
+          "q4_rev": 3860681675,
+          "q4_gp": 515963675,
+          "gp_delta": -142434800,
+          "rev_delta": -83778800,
+          "q3_gm": 0.16691724487364776,
+          "q4_gm": 0.1336457440511461,
+          "share_of_gp_delta": 0.015387546132251637
+        },
+        {
+          "store_id": "U009",
+          "q3_rev": 3744970975,
+          "q3_gp": 618652975,
+          "q4_rev": 4244026175,
+          "q4_gp": 511531175,
+          "gp_delta": -107121800,
+          "rev_delta": 499055200,
+          "q3_gm": 0.1651956661693486,
+          "q4_gm": 0.12052969371707516,
+          "share_of_gp_delta": 0.01157260472349337
+        },
+        {
+          "store_id": "U012",
+          "q3_rev": 3913246100,
+          "q3_gp": 626131100,
+          "q4_rev": 3863847775,
+          "q4_gp": 542373775,
+          "gp_delta": -83757325,
+          "rev_delta": -49398325,
+          "q3_gm": 0.16000299597819825,
+          "q4_gm": 0.14037141382983184,
+          "share_of_gp_delta": 0.009048488868952625
+        },
+        {
+          "store_id": "U028",
+          "q3_rev": 3742389275,
+          "q3_gp": 586704275,
+          "q4_rev": 4196394150,
+          "q4_gp": 527586150,
+          "gp_delta": -59118125,
+          "rev_delta": 454004875,
+          "q3_gm": 0.15677264760224602,
+          "q4_gm": 0.12572368827651711,
+          "share_of_gp_delta": 0.006386661656348862
+        }
+      ]
+    }
+  },
+  "hypothesis_tests": {
+    "H1_discount_and_margin": {
+      "q3_mean_discount": 0.06820502825959852,
+      "q4_mean_discount": 0.11057381324986958,
+      "q3_median_discount": 0.05,
+      "q4_median_discount": 0.1,
+      "discount_mannwhitney_p": 1.809873600312322e-262,
+      "q3_mean_tx_margin": 0.15932838740195723,
+      "q4_mean_tx_margin": 0.09956429489667785,
+      "margin_mannwhitney_p": 0.0
+    },
+    "H2_category_mix_shift": [
+      {
+        "category": "ACCESSORY",
+        "q3_rev_share": 0.2412112090852026,
+        "q4_rev_share": 0.27169618331736106
+      },
+      {
+        "category": "HOME_DEVICE",
+        "q3_rev_share": 0.23960434646558926,
+        "q4_rev_share": 0.27389855090957455
+      },
+      {
+        "category": "LAPTOP",
+        "q3_rev_share": 0.2486837459692323,
+        "q4_rev_share": 0.27686632140125406
+      },
+      {
+        "category": "PHONE",
+        "q3_rev_share": 0.2705006984799758,
+        "q4_rev_share": 0.1775389443718103
+      }
+    ]
+  },
+  "warranty_contact_by_category": [
+    {
+      "category": "PHONE",
+      "completed_tx": 10068,
+      "support_tx": 7611,
+      "avg_event_score": 3.012832304121228,
+      "warranty_contact_rate": 0.7559594755661502
+    },
+    {
+      "category": "ACCESSORY",
+      "completed_tx": 10013,
+      "support_tx": 7558,
+      "avg_event_score": 2.9987871570962334,
+      "warranty_contact_rate": 0.7548187356436632
+    },
+    {
+      "category": "LAPTOP",
+      "completed_tx": 9855,
+      "support_tx": 7353,
+      "avg_event_score": 3.0130558955528355,
+      "warranty_contact_rate": 0.7461187214611872
+    },
+    {
+      "category": "HOME_DEVICE",
+      "completed_tx": 9809,
+      "support_tx": 7313,
+      "avg_event_score": 2.9734035279639,
+      "warranty_contact_rate": 0.745539810378224
+    }
+  ],
+  "warranty_limitations": [
+    "Lưu ý bắt buộc: Tỷ lệ liên hệ bảo hành KHÔNG đồng nghĩa với tỷ lệ lỗi sản phẩm — sự kiện trong events.csv chỉ ghi nhận loại SUPPORT chung, không tách biệt khiếu nại lỗi phần cứng với hỏi đáp hướng dẫn sử dụng.",
+    "event_score (1-5) là điểm mã hóa giả lập tiến trình, không dùng để suy ra chất lượng nhân viên hay mức độ hài lòng thực tế.",
+    "Tỷ lệ liên hệ bảo hành phản ánh tương quan quan sát theo nhóm sản phẩm, chưa kiểm soát thời gian sử dụng hay điều kiện bảo hành khác nhau."
+  ],
+  "insights": [
+    {
+      "id": "Insight 1",
+      "title": "Kênh MARKETPLACE là tâm điểm bào mòn lợi nhuận gộp Q4/2025",
+      "evidence": "MARKETPLACE giảm -7,022,936,250 VNĐ lợi nhuận gộp (chiếm 75.87% tổng mức giảm) và rơi xuống biên LN âm -0.27% trong Q4."
+    },
+    {
+      "id": "Insight 2",
+      "title": "Chiết khấu sâu trong Q4 trực tiếp nén biên lợi nhuận",
+      "evidence": "Tỷ lệ chiết khấu bình quân tăng từ 6.82% (Q3) lên 11.06% (Q4, Mann-Whitney p=1.809873600312322e-262), kéo biên LN giao dịch giảm từ 15.93% xuống 9.96%."
+    },
+    {
+      "id": "Insight 3",
+      "title": "Nhóm PHONE sụt giảm doanh thu mạnh nhất; tỷ lệ liên hệ bảo hành cao đồng đều (~75%)",
+      "evidence": "Nhóm PHONE giảm -16,517,677,725 VNĐ doanh thu (chiếm 38.26% tổng giảm GP theo nhóm hàng); tỷ lệ liên hệ bảo hành đạt 75.07% (liên hệ bảo hành không đồng nghĩa lỗi sản phẩm)."
+    }
+  ],
+  "actions": [
+    {
+      "id": "Hành động 1",
+      "title": "Thiết lập trần chiết khấu gắn với biên lợi nhuận sàn trên kênh MARKETPLACE",
+      "target_audience": "Kênh MARKETPLACE và các chiến dịch khuyến mại Q1/2026 trên toàn bộ 30 cửa hàng.",
+      "implementation": "Áp dụng quy tắc phê duyệt tự động: chặn mức discount_rate làm gross_margin giao dịch xuống dưới 5% (hoặc trần tối đa 15% cho nhóm biên thấp).",
+      "tracking_kpi": "Biên lợi nhuận gộp kênh MARKETPLACE (SUM(g)/SUM(r)) và tỷ lệ giao dịch có gross_margin < 5%.",
+      "limitation": "Siết chiết khấu có thể làm giảm sản lượng đơn nhạy cảm giá trên sàn TMĐT nếu đối thủ tiếp tục trợ giá; cần theo dõi song song doanh thu và thị phần."
+    },
+    {
+      "id": "Hành động 2",
+      "title": "Tái cân bằng danh mục PHONE & chuẩn hóa phân loại sự kiện SUPPORT",
+      "target_audience": "Nhóm sản phẩm PHONE (ưu tiên các cửa hàng sụt giảm mạnh Q4) và bộ phận Chăm sóc khách hàng.",
+      "implementation": "Rà soát tồn kho/giá bán cạnh tranh nhóm PHONE để khôi phục tỷ trọng doanh thu; bổ sung trường sub_type (DEFECT vs INQUIRY) vào events.csv.",
+      "tracking_kpi": "Tỷ trọng doanh thu nhóm PHONE, tỷ lệ hoàn thành chỉ tiêu tháng–đơn vị, và tỷ lệ sự kiện DEFECT trên đơn COMPLETED.",
+      "limitation": "Cần thêm dữ liệu phân loại nguyên nhân mới tách được lỗi kỹ thuật thực tế khỏi nhu cầu hỏi đáp hướng dẫn sử dụng."
+    }
+  ]
+}

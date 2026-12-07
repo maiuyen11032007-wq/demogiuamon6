@@ -1,0 +1,52 @@
+{
+  "raw_rows": 1050,
+  "source_stats": [
+    {
+      "file": "replay_batch.csv",
+      "raw_rows": 1050,
+      "raw_empty_counts": {
+        "record_id": 0,
+        "record_date": 0,
+        "store_id": 0,
+        "product_id": 0,
+        "customer_id": 0,
+        "channel": 0,
+        "quantity": 0,
+        "unit_price": 0,
+        "unit_cost": 0,
+        "discount_rate": 0,
+        "status": 0,
+        "warranty_days": 0
+      }
+    }
+  ],
+  "clean_rows": 1050,
+  "quarantine_rows": 0,
+  "duplicate_rows": 0,
+  "conflict_record_id_groups": 0,
+  "reconciliation_passed": true,
+  "quarantine_reasons": {},
+  "clean_status_counts": {
+    "COMPLETED": 938,
+    "CANCELLED": 79,
+    "RETURNED": 33
+  },
+  "join_stats": {
+    "events_raw_rows": 72202,
+    "events_unique_record_ids": 36016,
+    "clean_with_events": 37,
+    "clean_without_events": 1013,
+    "pre_join_tx_count": 1050,
+    "pre_join_completed_count": 938,
+    "pre_join_revenue_sum": 11501598250,
+    "pre_join_gross_profit_sum": 1782401250.0,
+    "post_enrich_tx_count": 1050,
+    "post_enrich_revenue_sum": 11501598250,
+    "post_enrich_gross_profit_sum": 1782401250.0,
+    "monthly_unit_rows": 75,
+    "pre_target_tx_count": 1050,
+    "pre_target_rev_sum": 11501598250,
+    "post_target_tx_count": 1050,
+    "post_target_rev_sum": 11501598250
+  }
+}

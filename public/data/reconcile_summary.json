@@ -1,0 +1,77 @@
+{
+  "raw_rows": 48480,
+  "source_stats": [
+    {
+      "file": "source_A.csv",
+      "raw_rows": 24000,
+      "raw_empty_counts": {
+        "record_id": 0,
+        "record_date": 0,
+        "store_id": 0,
+        "product_id": 0,
+        "customer_id": 0,
+        "channel": 0,
+        "quantity": 0,
+        "unit_price": 0,
+        "unit_cost": 0,
+        "discount_rate": 0,
+        "status": 0,
+        "warranty_days": 0
+      }
+    },
+    {
+      "file": "source_B.csv",
+      "raw_rows": 24480,
+      "raw_empty_counts": {
+        "record_id": 0,
+        "record_date": 0,
+        "store_id": 480,
+        "product_id": 0,
+        "customer_id": 0,
+        "channel": 0,
+        "quantity": 0,
+        "unit_price": 0,
+        "unit_cost": 0,
+        "discount_rate": 0,
+        "status": 0,
+        "warranty_days": 0
+      }
+    }
+  ],
+  "clean_rows": 45120,
+  "quarantine_rows": 2880,
+  "duplicate_rows": 480,
+  "conflict_record_id_groups": 0,
+  "reconciliation_passed": true,
+  "quarantine_reasons": {
+    "invalid_foreign_key_product_id": 480,
+    "invalid_number_unit_price": 480,
+    "discount_rate_out_of_range": 480,
+    "quantity_non_positive": 480,
+    "invalid_calendar_date": 480,
+    "missing_store_id": 480
+  },
+  "clean_status_counts": {
+    "COMPLETED": 39745,
+    "CANCELLED": 3070,
+    "RETURNED": 2305
+  },
+  "join_stats": {
+    "events_raw_rows": 72202,
+    "events_unique_record_ids": 36016,
+    "clean_with_events": 33860,
+    "clean_without_events": 11260,
+    "pre_join_tx_count": 45120,
+    "pre_join_completed_count": 39745,
+    "pre_join_revenue_sum": 489445310800,
+    "pre_join_gross_profit_sum": 74006516800.0,
+    "post_enrich_tx_count": 45120,
+    "post_enrich_revenue_sum": 489445310800,
+    "post_enrich_gross_profit_sum": 74006516800.0,
+    "monthly_unit_rows": 360,
+    "pre_target_tx_count": 45120,
+    "pre_target_rev_sum": 489445310800,
+    "post_target_tx_count": 45120,
+    "post_target_rev_sum": 489445310800
+  }
+}

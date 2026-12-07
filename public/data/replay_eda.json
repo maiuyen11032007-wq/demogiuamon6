@@ -1,0 +1,142 @@
+{
+  "completed_count": 938,
+  "revenue_stats": {
+    "count": 938,
+    "mean": 12261831.823027719,
+    "median": 10961000.0,
+    "std_ddof1": 16489490.070503501,
+    "min": 2018750.0,
+    "p25": 5650000.0,
+    "p75": 16102500.0,
+    "max": 372771000.0
+  },
+  "gross_profit_stats": {
+    "count": 938,
+    "mean": 1900214.552238806,
+    "median": 1456000.0,
+    "std_ddof1": 3791130.0243166904,
+    "min": -3107500.0,
+    "p25": 654500.0,
+    "p75": 2580000.0,
+    "max": 87291000.0
+  },
+  "gross_margin_stats": {
+    "count": 938,
+    "mean": 0.14314381923795336,
+    "median": 0.15355398806294085,
+    "std_ddof1": 0.07735767045749946,
+    "min": -0.2157153446997776,
+    "p25": 0.10755148741418764,
+    "p75": 0.1958762886597938,
+    "max": 0.2571428571428571
+  },
+  "correlation": {
+    "valid_pairs": 938,
+    "preferred_method": "Spearman",
+    "reason": "Phân phối doanh thu/biên lợi nhuận lệch, biến discount_rate bị chặn trong [0,1] và có ngoại lai; Spearman đo quan hệ đơn điệu bền vững với ngoại lai.",
+    "spearman_rho": -0.8782890658760059,
+    "spearman_pvalue": 3.3688347561974713e-302,
+    "pearson_r": -0.8956780469547265,
+    "pearson_pvalue": 0.0
+  },
+  "outliers": {
+    "p99_revenue_threshold": 28822500.0,
+    "top_5_records": [
+      {
+        "record_id": "D01-N00486",
+        "record_date": "2026-01-10",
+        "store_id": "U020",
+        "category": "PHONE",
+        "channel": "MARKETPLACE",
+        "quantity": 60,
+        "unit_price": 6405000.0,
+        "discount_rate": 0.03,
+        "revenue": 372771000,
+        "gross_margin": 0.2341678939617084
+      },
+      {
+        "record_id": "D01-N00977",
+        "record_date": "2026-01-25",
+        "store_id": "U023",
+        "category": "ACCESSORY",
+        "channel": "WEB",
+        "quantity": 120,
+        "unit_price": 2500000.0,
+        "discount_rate": 0.0,
+        "revenue": 300000000,
+        "gross_margin": 0.22
+      },
+      {
+        "record_id": "D01-N00427",
+        "record_date": "2026-01-07",
+        "store_id": "U016",
+        "category": "LAPTOP",
+        "channel": "STORE",
+        "quantity": 5,
+        "unit_price": 6100000.0,
+        "discount_rate": 0.0,
+        "revenue": 30500000,
+        "gross_margin": 0.22
+      },
+      {
+        "record_id": "D01-N00652",
+        "record_date": "2026-01-08",
+        "store_id": "U010",
+        "category": "HOME_DEVICE",
+        "channel": "WEB",
+        "quantity": 5,
+        "unit_price": 5932500.0,
+        "discount_rate": 0.0,
+        "revenue": 29662500,
+        "gross_margin": 0.2571428571428571
+      },
+      {
+        "record_id": "D01-N00276",
+        "record_date": "2026-01-24",
+        "store_id": "U018",
+        "category": "ACCESSORY",
+        "channel": "STORE",
+        "quantity": 5,
+        "unit_price": 6100000.0,
+        "discount_rate": 0.03,
+        "revenue": 29585000,
+        "gross_margin": 0.1958762886597938
+      }
+    ],
+    "decision": "Giữ lại toàn bộ ngoại lai hợp lệ vì đều thỏa mãn quy tắc nghiệp vụ (quantity nguyên > 0, giá >= 0, discount_rate trong [0,1], mã tham chiếu hợp lệ)."
+  },
+  "q3_q4_preview": {
+    "Q3": {
+      "tx_count": 9,
+      "revenue": 130045300.0,
+      "gross_profit": 22951300.0,
+      "gross_margin": 0.1764869626199486,
+      "mean_discount": 0.06888888888888889
+    },
+    "Q4": {
+      "tx_count": 14,
+      "revenue": 157084775.0,
+      "gross_profit": 20823775.0,
+      "gross_margin": 0.13256392925412408,
+      "mean_discount": 0.09071428571428572
+    }
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Mức giảm giá (discount_rate) tăng cao trong Q4/2025 (hoặc ở các nhóm/kênh cụ thể) làm nén biên lợi nhuận gộp từng giao dịch.",
+      "test_plan": "So sánh phân phối discount_rate và gross_margin giữa Q3 và Q4/2025 bằng kiểm định Mann-Whitney U và phân tích tương quan Spearman."
+    },
+    {
+      "id": "H2",
+      "statement": "Sự dịch chuyển cơ cấu doanh thu theo nhóm sản phẩm (category) và/hoặc kênh bán (channel) giữa Q3 và Q4/2025 đóng góp đáng kể vào biến động lợi nhuận gộp tổng.",
+      "test_plan": "Phân rã biến động lợi nhuận gộp Q4 - Q3 theo chiều category và channel (mix effect vs rate/volume effect) và đối soát khớp biến động tổng."
+    }
+  ],
+  "charts": [
+    "D:\\Download\\GM-DEMO\\outputs\\runs\\rp_check\\charts\\eda_01_revenue_distribution.png",
+    "D:\\Download\\GM-DEMO\\outputs\\runs\\rp_check\\charts\\eda_02_monthly_trend.png",
+    "D:\\Download\\GM-DEMO\\outputs\\runs\\rp_check\\charts\\eda_03_group_comparison.png",
+    "D:\\Download\\GM-DEMO\\outputs\\runs\\rp_check\\charts\\eda_04_discount_vs_margin.png"
+  ]
+}

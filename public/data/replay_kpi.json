@@ -1,0 +1,471 @@
+{
+  "kpis": {
+    "total_revenue": {
+      "name": "Tổng doanh thu ghi nhận",
+      "value": 11501598250.0,
+      "formula": "SUM(r), với r = round_half_up(qty * price * (1 - discount_rate)) trên COMPLETED",
+      "unit": "VNĐ",
+      "grain": "Toàn bộ giao dịch sạch (COMPLETED ghi nhận r, CANCELLED/RETURNED = 0)",
+      "numerator": 11501598250.0,
+      "denominator": null,
+      "zero_denom_handling": "Không có mẫu số (luôn >= 0)",
+      "business_meaning": "Đo lường tổng quy mô doanh thu thực ghi nhận sau chiết khấu của doanh nghiệp."
+    },
+    "total_gross_profit": {
+      "name": "Tổng lợi nhuận gộp",
+      "value": 1782401250.0,
+      "formula": "SUM(g) = SUM(r - c), với c = qty * unit_cost trên COMPLETED",
+      "unit": "VNĐ",
+      "grain": "Toàn bộ giao dịch sạch",
+      "numerator": 1782401250.0,
+      "denominator": null,
+      "zero_denom_handling": "Không có mẫu số",
+      "business_meaning": "Phản ánh phần giá trị thặng dư trực tiếp tạo ra từ bán hàng trước chi phí cố định."
+    },
+    "gross_margin": {
+      "name": "Biên lợi nhuận gộp",
+      "value": 0.15496987559968026,
+      "formula": "SUM(g) / SUM(r)",
+      "unit": "Tỷ lệ (%)",
+      "grain": "Tổng hợp toàn danh mục (tỷ lệ của tổng, không lấy trung bình biên giao dịch)",
+      "numerator": 1782401250.0,
+      "denominator": 11501598250.0,
+      "zero_denom_handling": "Trả về NA khi SUM(r) = 0, không gây lỗi chia 0",
+      "business_meaning": "Đánh giá hiệu quả sinh lời trên mỗi đồng doanh thu và mức độ bào mòn do chiết khấu/giá vốn."
+    },
+    "avg_completed_tx_value": {
+      "name": "Giá trị giao dịch hoàn tất bình quân (AOV)",
+      "value": 12261831.823027719,
+      "formula": "SUM(r) / COUNT(COMPLETED)",
+      "unit": "VNĐ / giao dịch hoàn tất",
+      "grain": "Giao dịch COMPLETED",
+      "numerator": 11501598250.0,
+      "denominator": 938,
+      "zero_denom_handling": "Trả về NA khi COUNT(COMPLETED) = 0, không gây lỗi chia 0",
+      "business_meaning": "Theo dõi giá trị trung bình mỗi đơn hàng thành công, phản ánh hành vi mua sắm và cơ cấu giỏ hàng."
+    },
+    "target_achievement_rate": {
+      "name": "Tỷ lệ hoàn thành chỉ tiêu",
+      "value": 0.009130535462745787,
+      "formula": "SUM(r) / SUM(revenue_target) tại cấp tháng–đơn vị",
+      "unit": "Tỷ lệ (%)",
+      "grain": "Tháng (YYYY-MM) × Cửa hàng (store_id) sau khi ghép targets.csv",
+      "numerator": 564153625.0,
+      "denominator": 61787572843.0,
+      "zero_denom_handling": "Trả về NA khi SUM(revenue_target) = 0 hoặc tháng chưa có chỉ tiêu (VD: 01/2026)",
+      "business_meaning": "Đo mức độ đạt kế hoạch doanh thu được giao theo từng cửa hàng và từng tháng."
+    },
+    "warranty_contact_rate": {
+      "name": "Tỷ lệ giao dịch có liên hệ bảo hành (KPI riêng)",
+      "value": 0.035181236673773986,
+      "formula": "COUNT(COMPLETED có >= 1 sự kiện SUPPORT) / COUNT(COMPLETED)",
+      "unit": "Tỷ lệ (%)",
+      "grain": "Giao dịch COMPLETED",
+      "numerator": 33,
+      "denominator": 938,
+      "zero_denom_handling": "Trả về NA khi COUNT(COMPLETED) = 0, không gây lỗi chia 0",
+      "business_meaning": "Theo dõi tần suất phát sinh tương tác hỗ trợ/bảo hành sau bán hàng trên các đơn hoàn tất."
+    }
+  },
+  "common_store_count": 4,
+  "q3_vs_q4": {
+    "tx_total": {
+      "q3": 4,
+      "q4": 4,
+      "abs_change": 0,
+      "pct_change": 0.0
+    },
+    "tx_completed": {
+      "q3": 3,
+      "q4": 4,
+      "abs_change": 1,
+      "pct_change": 0.3333333333333333
+    },
+    "revenue": {
+      "q3": 37552300.0,
+      "q4": 19726200.0,
+      "abs_change": -17826100.0,
+      "pct_change": -0.4747006175387393
+    },
+    "gross_profit": {
+      "q3": 7210300.0,
+      "q4": 252200.0,
+      "abs_change": -6958100.0,
+      "pct_change": -0.9650222598227536
+    },
+    "gross_margin": {
+      "q3": 0.19200688106986788,
+      "q4": 0.012785027019902464,
+      "abs_change": -0.1792218540499654,
+      "pct_change": -0.9334137039846492
+    },
+    "aov": {
+      "q3": 12517433.333333334,
+      "q4": 4931550.0,
+      "abs_change": -7585883.333333334,
+      "pct_change": -0.6060254631540545
+    },
+    "target_achievement": {
+      "q3": 0.006018038463037147,
+      "q4": 0.004301842938654452,
+      "abs_change": -0.0017161955243826946,
+      "pct_change": -0.285175233578779
+    },
+    "warranty_contact_rate": {
+      "q3": 0.3333333333333333,
+      "q4": 0.75,
+      "abs_change": 0.4166666666666667,
+      "pct_change": 1.2500000000000002
+    }
+  },
+  "decompositions": {
+    "category": {
+      "dimension": "category",
+      "sum_group_gp_delta": -6958100.0,
+      "total_gp_delta": -6958100.0,
+      "reconciled": true,
+      "groups": [
+        {
+          "category": "PHONE",
+          "q3_rev": 23750000.0,
+          "q3_gp": 5225000.0,
+          "q4_rev": 3507400.0,
+          "q4_gp": -756600.0,
+          "gp_delta": -5981600.0,
+          "rev_delta": -20242600.0,
+          "q3_gm": 0.22,
+          "q4_gm": -0.2157153446997776,
+          "share_of_gp_delta": 0.8596599646455211
+        },
+        {
+          "category": "LAPTOP",
+          "q3_rev": 11224000.0,
+          "q3_gp": 1708000.0,
+          "q4_rev": 11180000.0,
+          "q4_gp": 1274000.0,
+          "gp_delta": -434000.0,
+          "rev_delta": -44000.0,
+          "q3_gm": 0.15217391304347827,
+          "q4_gm": 0.11395348837209303,
+          "share_of_gp_delta": 0.06237334904643509
+        },
+        {
+          "category": "ACCESSORY",
+          "q3_rev": 2578300.0,
+          "q3_gp": 277300.0,
+          "q4_rev": 0.0,
+          "q4_gp": 0.0,
+          "gp_delta": -277300.0,
+          "rev_delta": -2578300.0,
+          "q3_gm": 0.10755148741418764,
+          "q4_gm": null,
+          "share_of_gp_delta": 0.039852833388425
+        },
+        {
+          "category": "HOME_DEVICE",
+          "q3_rev": 0.0,
+          "q3_gp": 0.0,
+          "q4_rev": 5038800.0,
+          "q4_gp": -265200.0,
+          "gp_delta": -265200.0,
+          "rev_delta": 5038800.0,
+          "q3_gm": null,
+          "q4_gm": -0.05263157894736842,
+          "share_of_gp_delta": 0.038113852919618864
+        }
+      ]
+    },
+    "region": {
+      "dimension": "region",
+      "sum_group_gp_delta": -6958100.0,
+      "total_gp_delta": -6958100.0,
+      "reconciled": true,
+      "groups": [
+        {
+          "region": "BAC",
+          "q3_rev": 34974000,
+          "q3_gp": 6933000,
+          "q4_rev": 11180000,
+          "q4_gp": 1274000,
+          "gp_delta": -5659000,
+          "rev_delta": -23794000,
+          "q3_gm": 0.19823297306570595,
+          "q4_gm": 0.11395348837209303,
+          "share_of_gp_delta": 0.8132967333036317
+        },
+        {
+          "region": "NAM",
+          "q3_rev": 2578300,
+          "q3_gp": 277300,
+          "q4_rev": 3507400,
+          "q4_gp": -756600,
+          "gp_delta": -1033900,
+          "rev_delta": 929100,
+          "q3_gm": 0.10755148741418764,
+          "q4_gm": -0.2157153446997776,
+          "share_of_gp_delta": 0.1485894137767494
+        },
+        {
+          "region": "TRUNG",
+          "q3_rev": 0,
+          "q3_gp": 0,
+          "q4_rev": 5038800,
+          "q4_gp": -265200,
+          "gp_delta": -265200,
+          "rev_delta": 5038800,
+          "q3_gm": null,
+          "q4_gm": -0.05263157894736842,
+          "share_of_gp_delta": 0.038113852919618864
+        }
+      ]
+    },
+    "channel": {
+      "dimension": "channel",
+      "sum_group_gp_delta": -6958100.0,
+      "total_gp_delta": -6958100.0,
+      "reconciled": true,
+      "groups": [
+        {
+          "channel": "STORE",
+          "q3_rev": 34974000.0,
+          "q3_gp": 6933000.0,
+          "q4_rev": 7522500,
+          "q4_gp": 619500,
+          "gp_delta": -6313500.0,
+          "rev_delta": -27451500.0,
+          "q3_gm": 0.19823297306570595,
+          "q4_gm": 0.08235294117647059,
+          "share_of_gp_delta": 0.9073597677526911
+        },
+        {
+          "channel": "MARKETPLACE",
+          "q3_rev": 0.0,
+          "q3_gp": 0.0,
+          "q4_rev": 8546200,
+          "q4_gp": -1021800,
+          "gp_delta": -1021800.0,
+          "rev_delta": 8546200.0,
+          "q3_gm": null,
+          "q4_gm": -0.11956191055673866,
+          "share_of_gp_delta": 0.14685043330794326
+        },
+        {
+          "channel": "WEB",
+          "q3_rev": 2578300.0,
+          "q3_gp": 277300.0,
+          "q4_rev": 3657500,
+          "q4_gp": 654500,
+          "gp_delta": 377200.0,
+          "rev_delta": 1079200.0,
+          "q3_gm": 0.10755148741418764,
+          "q4_gm": 0.17894736842105263,
+          "share_of_gp_delta": -0.054210201060634365
+        }
+      ]
+    },
+    "segment": {
+      "dimension": "segment",
+      "sum_group_gp_delta": -6958100.0,
+      "total_gp_delta": -6958100.0,
+      "reconciled": true,
+      "groups": [
+        {
+          "segment": "REGULAR",
+          "q3_rev": 23750000,
+          "q3_gp": 5225000,
+          "q4_rev": 0.0,
+          "q4_gp": 0.0,
+          "gp_delta": -5225000.0,
+          "rev_delta": -23750000.0,
+          "q3_gm": 0.22,
+          "q4_gm": null,
+          "share_of_gp_delta": 0.7509233842571966
+        },
+        {
+          "segment": "PRIORITY",
+          "q3_rev": 13802300,
+          "q3_gp": 1985300,
+          "q4_rev": 3657500.0,
+          "q4_gp": 654500.0,
+          "gp_delta": -1330800.0,
+          "rev_delta": -10144800.0,
+          "q3_gm": 0.1438383457829492,
+          "q4_gm": 0.17894736842105263,
+          "share_of_gp_delta": 0.1912591080898521
+        },
+        {
+          "segment": "NEW",
+          "q3_rev": 0,
+          "q3_gp": 0,
+          "q4_rev": 16068700.0,
+          "q4_gp": -402300.0,
+          "gp_delta": -402300.0,
+          "rev_delta": 16068700.0,
+          "q3_gm": null,
+          "q4_gm": -0.025036250598990586,
+          "share_of_gp_delta": 0.05781750765295124
+        }
+      ]
+    },
+    "store_id": {
+      "dimension": "store_id",
+      "sum_group_gp_delta": -6958100.0,
+      "total_gp_delta": -6958100.0,
+      "reconciled": true,
+      "groups": [
+        {
+          "store_id": "U003",
+          "q3_rev": 23750000,
+          "q3_gp": 5225000,
+          "q4_rev": 7522500,
+          "q4_gp": 619500,
+          "gp_delta": -4605500,
+          "rev_delta": -16227500,
+          "q3_gm": 0.22,
+          "q4_gm": 0.08235294117647059,
+          "share_of_gp_delta": 0.6618904586022046
+        },
+        {
+          "store_id": "U015",
+          "q3_rev": 11224000,
+          "q3_gp": 1708000,
+          "q4_rev": 3657500,
+          "q4_gp": 654500,
+          "gp_delta": -1053500,
+          "rev_delta": -7566500,
+          "q3_gm": 0.15217391304347827,
+          "q4_gm": 0.17894736842105263,
+          "share_of_gp_delta": 0.15140627470142712
+        },
+        {
+          "store_id": "U014",
+          "q3_rev": 2578300,
+          "q3_gp": 277300,
+          "q4_rev": 3507400,
+          "q4_gp": -756600,
+          "gp_delta": -1033900,
+          "rev_delta": 929100,
+          "q3_gm": 0.10755148741418764,
+          "q4_gm": -0.2157153446997776,
+          "share_of_gp_delta": 0.1485894137767494
+        },
+        {
+          "store_id": "U010",
+          "q3_rev": 0,
+          "q3_gp": 0,
+          "q4_rev": 5038800,
+          "q4_gp": -265200,
+          "gp_delta": -265200,
+          "rev_delta": 5038800,
+          "q3_gm": null,
+          "q4_gm": -0.05263157894736842,
+          "share_of_gp_delta": 0.038113852919618864
+        }
+      ]
+    }
+  },
+  "hypothesis_tests": {
+    "H1_discount_and_margin": {
+      "q3_mean_discount": 0.05333333333333334,
+      "q4_mean_discount": 0.1775,
+      "q3_median_discount": 0.08,
+      "q4_median_discount": 0.185,
+      "discount_mannwhitney_p": 0.21179837830572268,
+      "q3_mean_tx_margin": 0.15990846681922197,
+      "q4_mean_tx_margin": -0.0017616535124056996,
+      "margin_mannwhitney_p": 0.22857142857142856
+    },
+    "H2_category_mix_shift": [
+      {
+        "category": "ACCESSORY",
+        "q3_rev_share": 0.06865891037299979,
+        "q4_rev_share": 0.0
+      },
+      {
+        "category": "HOME_DEVICE",
+        "q3_rev_share": 0.0,
+        "q4_rev_share": 0.2554369315935152
+      },
+      {
+        "category": "LAPTOP",
+        "q3_rev_share": 0.2988898150046735,
+        "q4_rev_share": 0.5667589297482536
+      },
+      {
+        "category": "PHONE",
+        "q3_rev_share": 0.6324512746223268,
+        "q4_rev_share": 0.1778041386582312
+      }
+    ]
+  },
+  "warranty_contact_by_category": [
+    {
+      "category": "PHONE",
+      "completed_tx": 231,
+      "support_tx": 10,
+      "avg_event_score": 3.1166666666666667,
+      "warranty_contact_rate": 0.04329004329004329
+    },
+    {
+      "category": "ACCESSORY",
+      "completed_tx": 265,
+      "support_tx": 10,
+      "avg_event_score": 3.0166666666666666,
+      "warranty_contact_rate": 0.03773584905660377
+    },
+    {
+      "category": "LAPTOP",
+      "completed_tx": 230,
+      "support_tx": 7,
+      "avg_event_score": 3.357142857142857,
+      "warranty_contact_rate": 0.030434782608695653
+    },
+    {
+      "category": "HOME_DEVICE",
+      "completed_tx": 212,
+      "support_tx": 6,
+      "avg_event_score": 2.5833333333333335,
+      "warranty_contact_rate": 0.02830188679245283
+    }
+  ],
+  "warranty_limitations": [
+    "Lưu ý bắt buộc: Tỷ lệ liên hệ bảo hành KHÔNG đồng nghĩa với tỷ lệ lỗi sản phẩm — sự kiện trong events.csv chỉ ghi nhận loại SUPPORT chung, không tách biệt khiếu nại lỗi phần cứng với hỏi đáp hướng dẫn sử dụng.",
+    "event_score (1-5) là điểm mã hóa giả lập tiến trình, không dùng để suy ra chất lượng nhân viên hay mức độ hài lòng thực tế.",
+    "Tỷ lệ liên hệ bảo hành phản ánh tương quan quan sát theo nhóm sản phẩm, chưa kiểm soát thời gian sử dụng hay điều kiện bảo hành khác nhau."
+  ],
+  "insights": [
+    {
+      "id": "Insight 1",
+      "title": "Kênh MARKETPLACE là tâm điểm bào mòn lợi nhuận gộp Q4/2025",
+      "evidence": "MARKETPLACE giảm -1,021,800 VNĐ lợi nhuận gộp (chiếm 14.69% tổng mức giảm) và rơi xuống biên LN âm -11.96% trong Q4."
+    },
+    {
+      "id": "Insight 2",
+      "title": "Chiết khấu sâu trong Q4 trực tiếp nén biên lợi nhuận",
+      "evidence": "Tỷ lệ chiết khấu bình quân tăng từ 5.33% (Q3) lên 17.75% (Q4, Mann-Whitney p=0.21179837830572268), kéo biên LN giao dịch giảm từ 15.99% xuống -0.18%."
+    },
+    {
+      "id": "Insight 3",
+      "title": "Nhóm PHONE sụt giảm doanh thu mạnh nhất; tỷ lệ liên hệ bảo hành cao đồng đều (~75%)",
+      "evidence": "Nhóm PHONE giảm -20,242,600 VNĐ doanh thu (chiếm 85.97% tổng giảm GP theo nhóm hàng); tỷ lệ liên hệ bảo hành đạt 3.52% (liên hệ bảo hành không đồng nghĩa lỗi sản phẩm)."
+    }
+  ],
+  "actions": [
+    {
+      "id": "Hành động 1",
+      "title": "Thiết lập trần chiết khấu gắn với biên lợi nhuận sàn trên kênh MARKETPLACE",
+      "target_audience": "Kênh MARKETPLACE và các chiến dịch khuyến mại Q1/2026 trên toàn bộ 30 cửa hàng.",
+      "implementation": "Áp dụng quy tắc phê duyệt tự động: chặn mức discount_rate làm gross_margin giao dịch xuống dưới 5% (hoặc trần tối đa 15% cho nhóm biên thấp).",
+      "tracking_kpi": "Biên lợi nhuận gộp kênh MARKETPLACE (SUM(g)/SUM(r)) và tỷ lệ giao dịch có gross_margin < 5%.",
+      "limitation": "Siết chiết khấu có thể làm giảm sản lượng đơn nhạy cảm giá trên sàn TMĐT nếu đối thủ tiếp tục trợ giá; cần theo dõi song song doanh thu và thị phần."
+    },
+    {
+      "id": "Hành động 2",
+      "title": "Tái cân bằng danh mục PHONE & chuẩn hóa phân loại sự kiện SUPPORT",
+      "target_audience": "Nhóm sản phẩm PHONE (ưu tiên các cửa hàng sụt giảm mạnh Q4) và bộ phận Chăm sóc khách hàng.",
+      "implementation": "Rà soát tồn kho/giá bán cạnh tranh nhóm PHONE để khôi phục tỷ trọng doanh thu; bổ sung trường sub_type (DEFECT vs INQUIRY) vào events.csv.",
+      "tracking_kpi": "Tỷ trọng doanh thu nhóm PHONE, tỷ lệ hoàn thành chỉ tiêu tháng–đơn vị, và tỷ lệ sự kiện DEFECT trên đơn COMPLETED.",
+      "limitation": "Cần thêm dữ liệu phân loại nguyên nhân mới tách được lỗi kỹ thuật thực tế khỏi nhu cầu hỏi đáp hướng dẫn sử dụng."
+    }
+  ]
+}
